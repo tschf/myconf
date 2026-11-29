@@ -15,14 +15,20 @@ shopt -u progcomp
 shopt -s histappend
 
 # Completions
-source <(kubectl completion bash)
-complete -o default -F __start_kubectl k
+if command -v kubectl >/dev/null 2>&1; then
+    source <(kubectl completion bash)
+    complete -o default -F __start_kubectl k
+fi
 
-source <(minikube completion bash)
-complete -o default -F __start_minikube m
+if command -v minikube >/dev/null 2>&1; then
+    source <(minikube completion bash)
+    complete -o default -F __start_minikube m
+fi
 
-complete -C /usr/bin/terraform terraform
-complete -C /usr/bin/terraform t
+if TF_BIN=$(command -v terraform); then
+    complete -C "$TF_BIN" terraform
+    complete -C "$TF_BIN" t
+fi
 
 # OCI completions
 # Get script by `oci setup autcomplete`
