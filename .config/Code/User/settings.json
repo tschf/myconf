@@ -155,4 +155,5 @@
 "extensions.autoUpdate": true,
 "git.blame.editorDecoration.enabled": false,
 "containers.containerClient": "com.microsoft.visualstudio.containers.podman",
+"chat.disableAIFeatures": true
 }
