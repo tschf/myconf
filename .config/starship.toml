@@ -127,7 +127,7 @@ when = "git rev-parse --git-dir 2> /dev/null"
 format = "as [$output]($style) "
 
 [custom.needs_restart]
-when = '! dnf needs-restarting -r > /dev/null'
+when = 'test -f /var/run/reboot-required'
 symbol = ' '
 ignore_timeout = true
 style = 'bold red'
